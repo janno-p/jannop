@@ -1,7 +1,8 @@
 source 'http://rubygems.org'
 
-gem 'rails', '3.0.0'
-gem 'paperclip'
-gem 'ckeditor', '3.4.2.pre'
-gem 'pg'
 gem 'capistrano'
+gem 'ckeditor', '3.4.2.pre'
+gem 'mongrel'
+gem 'paperclip'
+gem 'pg'
+gem 'rails'
