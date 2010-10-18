@@ -1,0 +1,10 @@
+et:
+    date:
+        formats:
+            default: "%e.%m.%Y"
+        
+        day_names: [Pühapäev, Esmaspäev, Teisipäev, Kolmapäev, Neljapäev, Reede, Laupäev]
+        abbr_day_names: [P, E, T, K, N, R, L]
+        
+        month_names: [~, Jaanuar, Veebruar, Märts, Aprill, Mai, Juuni, Juuli, August, September, Oktoober, November, Detsember]
+        abbr_month_names: [~, Jan, Veb, Mär, Apr, Mai, Jun, Jul, Aug, Sep, Okt, Nov, Det]

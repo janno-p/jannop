@@ -5,4 +5,5 @@ It's <%= Time.now %>. We have <%= pluralize(@total_users, "user") %>.
 <ul>
   <li><%= link_to 'Manage users', users_path %></li>
   <li><%= link_to 'Manage articles', articles_path %></li>
+  <li><%= month_link Date.today %></li>
 </ul>
