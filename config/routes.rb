@@ -1,4 +1,6 @@
 Jannop::Application.routes.draw do
+  resources :git, :controller => :git_repositories, :as => :git_repositories
+
   match '/calendar(/:year(/:month))' => 'calendar#index', :as => :calendar, :constraints => {:year => /\d{4}/, :month => /\d{1,2}/}
 
   root :to => "site#index"

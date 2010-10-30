@@ -1,0 +1,15 @@
+<p id="notice"><%= notice %></p>
+
+<p>
+  <b>Name:</b>
+  <%= @git_repository.name %>
+</p>
+
+<p>
+  <b>Description:</b>
+  <%= @git_repository.description %>
+</p>
+
+
+<%= link_to 'Edit', edit_git_repository_path(@git_repository) %> |
+<%= link_to 'Back', git_repositories_path %>
