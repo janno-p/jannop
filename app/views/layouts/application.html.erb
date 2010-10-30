@@ -10,8 +10,20 @@
   <%=  yield :ckeditor_include_tag %>
 </head>
 <body>
-
-<%= yield %>
-
+    <header>
+      <h1><%= link_to('Jänks', root_path) %></h1>
+    </header>
+    <nav>
+      <ul>
+        <li><%= link_to('Blogi', articles_path) %></li>
+        <li><a href="/links">Lingid</a></li>
+        <li><%= link_to('Git hoidlad', git_index_path) %></li>
+      </ul>
+    </nav>
+    <aside>Something, something, rhymes with legs</aside>
+    <div id="content">
+      <%= yield %>
+    </div>
+    <footer>By Jänks, <%= Date.today.year %></footer>
 </body>
 </html>
