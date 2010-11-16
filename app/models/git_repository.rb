@@ -21,7 +21,6 @@ class GitRepository < ActiveRecord::Base
   end
 
   def add_git_repo
-    puts "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
     system("addgitrepo #{self.name}")
   end
 end
