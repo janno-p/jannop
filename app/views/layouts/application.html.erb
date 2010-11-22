@@ -1,29 +1,31 @@
 <!DOCTYPE html>
 <html>
-<head>
-  <title>Jannop</title>
-  <%= stylesheet_link_tag :all %>
-  <%= javascript_include_tag "http://ajax.googleapis.com/ajax/libs/jquery/1.4.1/jquery.min.js" %>
-  <%= javascript_include_tag "event_calendar" %>
-  <%= javascript_include_tag :defaults %>
-  <%= csrf_meta_tag %>
-  <%=  yield :ckeditor_include_tag %>
-</head>
-<body>
-    <header>
-      <h1><%= link_to('Jänks', root_path) %></h1>
-    </header>
-    <nav>
-      <ul>
-        <li><%= link_to('Blogi', articles_path) %></li>
-        <li><a href="/links">Lingid</a></li>
-        <li><%= link_to('Git hoidlad', git_repositories_path) %></li>
-      </ul>
-    </nav>
-    <aside>Something, something, rhymes with legs</aside>
+  <head>
+    <title>Jannop</title>
+    <%= stylesheet_link_tag :all %>
+    <%= javascript_include_tag "http://ajax.googleapis.com/ajax/libs/jquery/1.4.1/jquery.min.js" %>
+    <%= javascript_include_tag "event_calendar" %>
+    <%= javascript_include_tag :defaults %>
+    <%= csrf_meta_tag %>
+    <%=  yield :ckeditor_include_tag %>
+  </head>
+  <body>
+    <div id="header">
+      <div id="nav-header">
+        <ul>
+          <li><%= link_to("Artiklid", articles_path) %></li>
+          <li><%= link_to("Lingid", root_path) %></li>
+          <li><%= link_to("Kontakt", root_path) %></li>
+        </ul>
+        <h1><%= link_to("Jänks", root_path) %></h1>
+        <p>Something, something, rhymes with legs</p>
+      </div>
+    </div>
     <div id="content">
       <%= yield %>
     </div>
-    <footer>By Jänks, <%= Date.today.year %></footer>
-</body>
+    <div id="footer">
+      <p>By Jänks, <%= Date.today.year %></p>
+    </div>
+  </body>
 </html>
