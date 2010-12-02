@@ -11,15 +11,13 @@
   </head>
   <body>
     <div id="header">
-      <div id="nav-header">
-        <ul>
-          <li><%= link_to("Artiklid", articles_path) %></li>
-          <li><%= link_to("Lingid", root_path) %></li>
-          <li><%= link_to("Kontakt", root_path) %></li>
-        </ul>
-        <h1><%= link_to("Jänks", root_path) %></h1>
-        <p>Something, something, rhymes with legs</p>
-      </div>
+      <ul id="nav-header">
+        <li><%= link_to("Artiklid", articles_path) %></li> |
+        <li><%= link_to("Lingid", root_path) %></li> |
+        <li><%= link_to("Kontakt", root_path) %></li>
+      </ul>
+      <h1><%= link_to("Jänks", root_path) %></h1>
+      <p>Something, something, rhymes with legs</p>
     </div>
     <div id="content">
       <%= yield %>
