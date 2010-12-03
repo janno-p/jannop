@@ -18,49 +18,48 @@ root {
 body {
 	margin: 0;
 	margin-top: 10px;
+	background-color: #00497f;
 }
 
 #header {
+	color: #ffb680;
 	margin: 0;
 	margin-bottom: 20px;
-	padding: 10px 30px;
-	border-top: 1px solid gray;
-	border-bottom: 1px solid gray;
+	padding: 10px 15%;
+	/*border-top: 1px solid gray;
+	border-bottom: 1px solid gray;*/
+	background-image: url("../images/nav.png");
+	background-repeat: repeat-x;
+}
+
+#header p {
+	color: #cccccc;
 }
 
 #nav-header {
-	color: white;
+	color: #cccccc;
 	font-weight: bold;
 	font-size: 14px;
 	line-height: 14px;
-	background-color: #7f7fff;
-	-moz-border-radius: 40px 10px;
-	border-radius: 40px 10px;
 	padding: 30px 50px;
 	padding-bottom: 15px;
 	text-align: center;
-	margin-right: 100px;
+	margin-right: 15%;
 	position: absolute;
 	top: -14px;
 	right: 0;
-	width: 300px;
 	text-align: right;
-	-moz-border-radius-topright: 0;
-	border-top-right-radius: 0;
 }
 
 #nav-header li {
 	display: inline;
 }
 
-#nav-header a {
+#header a {
 	text-decoration: none;
-	color: white;
-	background-color: none;
-}
-
-#nav-header a:hover {
-	text-decoration: underline;
-	color: white;
+	color: #ff7f00; /* #ffb680;*/
 	background-color: transparent;
 }
+
+#nav-header a { color: white; }
+#nav-header a:hover { text-decoration: underline; }
