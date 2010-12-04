@@ -24,12 +24,25 @@ body {
 #header {
 	color: #ffb680;
 	margin: 0;
-	margin-bottom: 20px;
+	margin-bottom: 0;
 	padding: 10px 15%;
 	/*border-top: 1px solid gray;
 	border-bottom: 1px solid gray;*/
 	background-image: url("../images/nav.png");
 	background-repeat: repeat-x;
+}
+
+#content {
+	background-color: white;
+	margin: 0 15%;
+	padding: 30px;
+	border: 2px solid #ffb680;
+}
+
+#footer {
+	margin: 0;
+	text-align: center;
+	color: #cccccc;
 }
 
 #header p {
