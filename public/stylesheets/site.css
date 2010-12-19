@@ -37,13 +37,20 @@ body {
 	margin: 0 15%;
 	padding: 30px;
 	border: 2px solid #ffb680;
-	font-family: "Georgia", "Times", "Times New Roman", serif;
+}
+
+#content * {
+	font-family: Georgia;
 	font-size: 16px;
 }
 
-#content p {
-	font-family: Georgia;
-	font-size: 16px;
+#content p.created-at {
+	font-size: 12px;
+	color: gray;
+}
+
+#content div.article {
+	margin-bottom: 20px;
 }
 
 #footer {
