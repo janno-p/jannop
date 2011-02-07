@@ -6,6 +6,6 @@ one:
   salt: MyString
 
 two:
-  name: MyString
+  name: MyString2
   hashed_password: MyString
   salt: MyString

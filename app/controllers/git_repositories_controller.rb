@@ -44,6 +44,7 @@ class GitRepositoriesController < ApplicationController
 
     respond_to do |format|
       if @git_repository.save
+        @git_repository.create_repository
         format.html { redirect_to(@git_repository, :notice => 'Git repository was successfully created.') }
         format.xml  { render :xml => @git_repository, :status => :created, :location => @git_repository }
       else
@@ -79,5 +80,16 @@ class GitRepositoriesController < ApplicationController
       format.html { redirect_to(git_repositories_url) }
       format.xml  { head :ok }
     end
+  end
+  
+  def reload
+    repo_names = GitRepository.names
+    Dir.glob("#{GitRepository.repository_root}/*.git").each do |filename|
+      next unless File.directory?(filename)
+      name = File.basename(filename).chomp('.git')
+      next if repo_names.include?(name)
+      GitRepository.new(:name => name).save
+    end
+    redirect_to(git_repositories_url)
   end
 end

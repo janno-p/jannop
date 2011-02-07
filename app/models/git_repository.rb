@@ -1,26 +1,33 @@
-class DirNotExistsValidator < ActiveModel::EachValidator
-  def validate_each(record, attribute, value)
-    record.errors[attribute] << "directory name already in use. Refresh listing." if File.exists?(record.get_dir_name)
-  end
-end
-
 class GitRepository < ActiveRecord::Base
   validates :name, :presence => true,
                    :uniqueness => true,
                    :length => { :minimum => 1, :maximum => 20 },
-                   :dir_not_exists => true
+                   :format => { :with => /^[a-z0-9-]+$/ }
   
-  before_create :add_git_repo
-  
-  def get_dir_name
-    repo_name = self.name
-    repo_name += '.git' unless self.name =~ /\.git$/
-    dir_name = GIT_CONFIG['path']
-    dir_name = $1 if dir_name =~ /^((\/[^\/]+)*)?(\/+)$/
-    dir_name + '/' + repo_name
+  def repo_name
+    self.name.nil? ? nil : "#{self.name}.git"
   end
-
-  def add_git_repo
-    system("addgitrepo #{self.name}")
+  
+  def repo_name=(value)
+    self.name = value =~ /^(.+)\.git$/ ? $1 : value
+  end
+  
+  def repo_path
+    "#{GitRepository.repository_root}/#{self.name}.git"
+  end
+  
+  def self.names
+    find(:all, :select => :name).map(&:name)
+  end
+  
+  def create_repository
+    unless File.exists?(record.repo_path)
+      system("addgitrepo #{self.name}")
+    end
+  end
+  
+  def self.repository_root
+    root_name = GIT_CONFIG['path']
+    root_name =~ /^((\/[^\/]+)*)?(\/+)$/ ? $1 : root_name
   end
 end
