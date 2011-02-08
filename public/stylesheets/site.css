@@ -18,7 +18,8 @@ root {
 body {
 	margin: 0;
 	margin-top: 10px;
-	background-color: #00497f;
+	/*background-color: #00497f;*/
+	background-image: url("../images/background.png");
 }
 
 #header {
