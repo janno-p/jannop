@@ -4,6 +4,8 @@ class GitRepository < ActiveRecord::Base
                    :length => { :minimum => 1, :maximum => 20 },
                    :format => { :with => /^[a-z0-9-]+$/ }
   
+  before_create :create_repository
+  
   def repo_name
     self.name.nil? ? nil : "#{self.name}.git"
   end
@@ -20,14 +22,23 @@ class GitRepository < ActiveRecord::Base
     find(:all, :select => :name).map(&:name)
   end
   
-  def create_repository
-    unless File.exists?(record.repo_path)
-      system("addgitrepo #{self.name}")
-    end
-  end
-  
   def self.repository_root
     root_name = GIT_CONFIG['path']
     root_name =~ /^((\/[^\/]+)*)?(\/+)$/ ? $1 : root_name
+  end
+  
+  private
+  
+  def create_repository
+    unless File.exists?(self.repo_path)
+      # Call special program which creates new Git repository
+      # with Apache2 www-data permissions
+      system("addgitrepo #{self.name}")
+      # Check if Git repository creation was successful
+      unless File.exists?(self.repo_path)
+        self.errors.add_to_base("Failed to create new Git repository")
+        false
+      end
+    end
   end
 end
