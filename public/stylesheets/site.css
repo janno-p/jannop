@@ -30,7 +30,7 @@ img {
 }
 
 #content {
-	/*background-color: #BAAB90;*/
+  /*background-color: #BAAB90;*/
 	/*background-color: #FFE5BA;*/
 	margin: 20px auto;
 	width: 950px;
@@ -42,7 +42,10 @@ img {
 }*/
 
 div.article {
-  padding: 10px 30px;
+  margin: 0;
+  margin-bottom: 70px;
+  padding: 0 30px;
+  /*border-left: 1px solid #97B250;*/
   /*border: 1px solid #97B250;*/
 }
 
