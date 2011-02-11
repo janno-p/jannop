@@ -16,42 +16,54 @@ root {
 }
 
 body {
-	margin: 0;
-	margin-top: 10px;
-	/*background-color: #00497f;*/
+	margin: 10px 0;
 	background-image: url("../images/background.png");
 }
 
+img {
+  border: none;
+}
+
 #header {
-	color: #ffb680;
-	margin: 0;
-	margin-bottom: 0;
-	padding: 10px 15%;
-	/*border-top: 1px solid gray;
-	border-bottom: 1px solid gray;*/
-	background-image: url("../images/nav.png");
-	background-repeat: repeat-x;
+	margin: 0 auto;
+	width: 960px;
 }
 
 #content {
-	background-color: white;
-	margin: 0 15%;
-	padding: 30px;
-	border: 2px solid #ffb680;
+	/*background-color: #BAAB90;*/
+	/*background-color: #FFE5BA;*/
+	margin: 20px auto;
+	width: 950px;
+	/*border: 1px solid #97B250;*/
 }
 
-#content * {
-	font-family: Georgia;
-	font-size: 16px;
+/*#inner-content {
+  padding: 30px;
+}*/
+
+div.article {
+  padding: 10px 30px;
+  /*border: 1px solid #97B250;*/
 }
 
-#content p.created-at {
+div.article h2 {
+  margin: 10px 0;
+  color: #FFE5BA;
+  font-family: Georgia, sans-serif;
+  font-size: 200%;
+}
+
+div.article p {
+  color: white;
+  font-size: 110%;
+}
+
+div.article p.created-at {
+  margin: 0;
+  padding-left: 20px;
 	font-size: 12px;
-	color: gray;
-}
-
-#content div.article {
-	margin-bottom: 20px;
+	/*color: #736D61;*/
+	color: #BAAB90;
 }
 
 #footer {
