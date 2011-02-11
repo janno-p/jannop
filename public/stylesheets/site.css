@@ -1,23 +1,15 @@
-/* 
-    Document   : site
-    Created on : Nov 22, 2010, 11:37:24 PM
-    Author     : janno
-    Description:
-        Purpose of the stylesheet follows.
-*/
-
-/* 
-   TODO customize this sample style
-   Syntax recommendation http://www.w3.org/TR/REC-CSS2/
-*/
-
-root { 
-    display: block;
-}
-
 body {
 	margin: 10px 0;
 	background-image: url("../images/background.png");
+}
+
+a {
+  color: #97B250;
+  text-decoration: underline;
+}
+
+a:hover {
+  text-decoration: none;
 }
 
 img {
@@ -43,8 +35,7 @@ img {
 }*/
 
 div.article {
-  margin: 0;
-  margin-bottom: 70px;
+  margin: 30px 0;
   padding: 0 30px;
   /*border-left: 1px solid #97B250;*/
   /*border: 1px solid #97B250;*/
@@ -104,5 +95,10 @@ div.article p.created-at {
 	background-color: transparent;
 }
 
-#nav-header a { color: white; }
-#nav-header a:hover { text-decoration: underline; }
+#nav-header a {
+  color: white;
+}
+
+#nav-header a:hover {
+  text-decoration: underline;
+}
