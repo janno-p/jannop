@@ -30,6 +30,7 @@ img {
 }
 
 #content {
+  color: white;
   /*background-color: #BAAB90;*/
 	/*background-color: #FFE5BA;*/
 	margin: 20px auto;
@@ -57,7 +58,6 @@ div.article h2 {
 }
 
 div.article p {
-  color: white;
   font-size: 110%;
 }
 
