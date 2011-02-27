@@ -15,9 +15,24 @@ set :scm_verbose, true
 set :use_sudo, false
 
 namespace :deploy do
+  
+  after "deploy:setup", "deploy:ckeditor:setup"
+  after "deploy:symlink", "deploy:ckeditor:symlink"
+  
   task :start do ; end
   task :stop do ; end
   task :restart, :roles => :app, :except => { :no_release => true } do
     run "#{try_sudo} touch #{File.join(current_path,'tmp','restart.txt')}"
+  end
+  
+  namespace :ckeditor do
+    desc "Create the ckeditor dir in shared path"
+    task :setup do
+      run "cd #{shared_path}; mkdir ckeditor"
+    end
+    desc "Link ckeditor from shared to common"
+    task :symlink do
+      run "cd #{current_path}/public; rm -rf ckeditor_assets; ln -s #{shared_path}/ckeditor ckeditor_assets"
+    end
   end
 end
