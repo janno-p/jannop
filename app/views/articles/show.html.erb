@@ -7,7 +7,7 @@
 
 <p>
   <b>Content:</b>
-  <%= @article.content.html_safe %>
+  <%= @article.content.gsub(/<!--break-->/, '').html_safe %>
 </p>
 
 

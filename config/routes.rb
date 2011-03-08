@@ -2,6 +2,7 @@ Jannop::Application.routes.draw do
   root :to => "articles#index"
   
   match 'logout' => 'site#logout'
+  match 'login' => 'site#login'
   
   resources :git, :controller => :git_repositories, :as => :git_repositories do
     get 'reload', :on => :collection

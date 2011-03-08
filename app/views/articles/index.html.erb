@@ -12,6 +12,9 @@
 		<li><%= link_to 'Kustuta', article, :confirm => 'Oled Sa kindel?', :method => :delete %></li>
 	</ul>
 	<% end %>
-	<%= article.content.html_safe %>
+	<%= article.teaser.html_safe %>
+	<% if article.has_teaser? %>
+	<%= link_to 'Loe edasi &raquo;'.html_safe, article %>
+	<% end %>
 </div>
 <% end %>
