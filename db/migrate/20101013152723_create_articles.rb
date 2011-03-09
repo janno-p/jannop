@@ -1,8 +1,8 @@
 class CreateArticles < ActiveRecord::Migration
   def self.up
     create_table :articles do |t|
-      t.string :title
-      t.text :content
+      t.string :title, :null => false, :limit => 128
+      t.text :content, :null => false
 
       t.timestamps
     end

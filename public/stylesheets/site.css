@@ -60,10 +60,16 @@ div.article p.created-at {
 	color: #BAAB90;
 }
 
+div.teaser {
+  font-weight: bold;
+}
+
 #footer {
-	margin: 0;
+	margin: 0 auto;
 	text-align: center;
 	color: #cccccc;
+	height: 340px;
+	width: 960px;
 }
 
 #header p {
@@ -102,3 +108,5 @@ div.article p.created-at {
 #nav-header a:hover {
   text-decoration: underline;
 }
+
+

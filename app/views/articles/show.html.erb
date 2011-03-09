@@ -7,7 +7,14 @@
 
 <p>
   <b>Content:</b>
+  <% if @article.has_teaser? %>
+  <div class="teaser">
+  <%= @article.teaser.html_safe %>
+  </div>
+  <%= @article.body.html_safe %>
+  <% else %>
   <%= @article.content.gsub(/<!--break-->/, '').html_safe %>
+  <% end %>
 </p>
 
 
