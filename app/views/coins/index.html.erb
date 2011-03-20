@@ -16,7 +16,7 @@
   <tr>
     <td><%= number_to_currency(coin.nominal_value, :unit => '&euro;') %></td>
     <td><%= coin.country.name %></td>
-    <td><%= image_tag coin.image.url %></td>
+    <td><%= image_tag coin.image.url(coin.confirmed ? :collected : :normal) %></td>
     <td><%= coin.collected %></td>
     <td><%= coin.confirmed %></td>
     <td><%= link_to 'Show', coin %></td>

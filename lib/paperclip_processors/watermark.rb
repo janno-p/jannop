@@ -56,11 +56,11 @@ module Paperclip
     end
 
     def fromfile
-      "\"#{ File.expand_path(@file.path) }[0]\""
+      File.expand_path(@file.path)
     end
 
     def tofile(destination)
-      "\"#{ File.expand_path(destination.path) }[0]\""
+      File.expand_path(destination.path)
     end
 
     def transformation_command
