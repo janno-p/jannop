@@ -35,4 +35,15 @@ namespace :deploy do
       run "cd #{current_path}/public; rm -rf ckeditor_assets; ln -s #{shared_path}/ckeditor ckeditor_assets"
     end
   end
+  
+  namespace :coins do
+    desc "Create the directory for coin assets"
+    task :setup do
+      run "cd #{shared_path}; mkdir coins"
+    end
+    desc "Link coins from shared to common"
+    task :symlink do
+      run "cd #{current_path}/public; rm -rf coins; ln -s #{shared_path}/coins coins"
+    end
+  end
 end
