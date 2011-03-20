@@ -1,11 +1,22 @@
+require 'paperclip_processors/watermark'
+
 class Coin < ActiveRecord::Base
   NOMINALS = [ 0.01, 0.02, 0.05, 0.10, 0.20, 0.50, 1.00, 2.00 ]
   
   has_attached_file :image,
-                    :url => "/coins/:id/:basename.:extension",
-                    :path => ":rails_root/public/coins/:id/:basename.:extension",
-                    :styles => { :normal => '150x150>' },
-                    :default_style => :normal
+                    :url => "/coins/:id/:style_:basename.:extension",
+                    :path => "#{Rails.root}/public/coins/:id/:style_:basename.:extension",
+                    :styles => {
+                      :normal => '150x150>',
+                      :collected => {
+                        :geometry => '150x150>',
+                        :watermark_path => "#{Rails.root}/public/images/watermark.png",
+                        :position => 'Center',
+                      },
+                    },
+                    :default_style => :normal,
+                    :processors => [ :watermark ]
+  
   belongs_to :country
   
 	validates_attachment_size :image, :less_than => 2.megabytes
