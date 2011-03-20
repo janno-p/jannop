@@ -13,7 +13,7 @@
 <p>
   <b>Image:</b>
   <% if @coin.image.exists? %>
-	<%= image_tag @coin.image.url %>
+	<%= image_tag @coin.image.url(@coin.confirmed ? :collected : :normal) %>
 	<% else %>
 	<p>No image attached, upload one.</p>
 	<% end %>
