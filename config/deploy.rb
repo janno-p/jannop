@@ -16,8 +16,8 @@ set :use_sudo, false
 
 namespace :deploy do
   
-  after "deploy:setup", "deploy:ckeditor:setup"
-  after "deploy:symlink", "deploy:ckeditor:symlink"
+  after "deploy:setup", "deploy:ckeditor:setup", "deploy:coins:setup"
+  after "deploy:symlink", "deploy:ckeditor:symlink", "deploy:coins:symlink"
   
   task :start do ; end
   task :stop do ; end
