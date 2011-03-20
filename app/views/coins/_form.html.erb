@@ -13,7 +13,7 @@
 
   <div class="field">
     <%= f.label :nominal_value %><br />
-    <%= f.text_field :nominal_value %>
+    <%= f.select :nominal_value, Coin::NOMINALS.collect { |v| [number_to_currency(v, :unit => '&euro;'), v] } %>
   </div>
   <div class="field">
     <%= f.label :country_id %><br />

@@ -1,4 +1,6 @@
 class Coin < ActiveRecord::Base
+  NOMINALS = [ 0.01, 0.02, 0.05, 0.10, 0.20, 0.50, 1.00, 2.00 ]
+  
   has_attached_file :image,
                     :url => "/coins/:id/:basename.:extension",
                     :path => ":rails_root/public/coins/:id/:basename.:extension",
@@ -7,5 +9,5 @@ class Coin < ActiveRecord::Base
   belongs_to :country
   
 	validates_attachment_size :image, :less_than => 2.megabytes
-	validates :nominal_value, :inclusion => { :in => [ 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2 ] }
+	validates :nominal_value, :inclusion => { :in => NOMINALS }
 end
