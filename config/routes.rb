@@ -1,4 +1,6 @@
 Jannop::Application.routes.draw do
+  resources :coins
+
   root :to => "articles#index"
   
   match 'logout' => 'site#logout'

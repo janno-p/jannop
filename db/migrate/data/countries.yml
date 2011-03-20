@@ -1,0 +1,79 @@
+austria:
+  id: 1
+  name: Austria
+
+belgium:
+  id: 2
+  name: Belgia
+
+cyprus:
+  id: 3
+  name: Küpros
+
+estonia:
+  id: 4
+  name: Eesti
+
+finland:
+  id: 5
+  name: Soome
+
+france:
+  id: 6
+  name: Prantsusmaa
+
+germany:
+  id: 7
+  name: Saksamaa
+
+greece:
+  id: 8
+  name: Kreeka
+
+ireland:
+  id: 9
+  name: Iirimaa
+
+italy:
+  id: 10
+  name: Itaalia
+
+luxembourg:
+  id: 11
+  name: Luksemburg
+
+malta:
+  id: 12
+  name: Malta
+
+monaco:
+  id: 13
+  name: Monaco
+
+netherlands:
+  id: 14
+  name: Holland
+
+portugal:
+  id: 15
+  name: Portugal
+
+san_marino:
+  id: 16
+  name: San Marino
+
+slovakia:
+  id: 17
+  name: Slovakkia
+
+slovenia:
+  id: 18
+  name: Sloveenia
+
+spain:
+  id: 19
+  name: Hispaania
+
+vatican_city:
+  id: 20
+  name: Vatikan

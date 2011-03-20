@@ -1,0 +1,15 @@
+# Read about fixtures at http://ar.rubyonrails.org/classes/Fixtures.html
+
+one:
+  nominal_value: 1
+  country_id: 1
+  image: MyString
+  collected: false
+  confirmed: false
+
+two:
+  nominal_value: 1
+  country_id: 1
+  image: MyString
+  collected: false
+  confirmed: false

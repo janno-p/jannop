@@ -10,11 +10,11 @@
 #
 # It's strongly recommended to check this file into your version control system.
 
-ActiveRecord::Schema.define(:version => 20101030204103) do
+ActiveRecord::Schema.define(:version => 20110320114424) do
 
   create_table "articles", :force => true do |t|
-    t.string   "title"
-    t.text     "content"
+    t.string   "title",      :limit => 128, :null => false
+    t.text     "content",                   :null => false
     t.datetime "created_at"
     t.datetime "updated_at"
   end
@@ -36,6 +36,24 @@ ActiveRecord::Schema.define(:version => 20101030204103) do
   add_index "ckeditor_assets", ["assetable_type", "assetable_id"], :name => "fk_assetable"
   add_index "ckeditor_assets", ["assetable_type", "type", "assetable_id"], :name => "idx_assetable_type"
   add_index "ckeditor_assets", ["user_id"], :name => "fk_user"
+
+  create_table "coins", :force => true do |t|
+    t.decimal  "nominal_value"
+    t.integer  "country_id"
+    t.string   "image_file_name"
+    t.string   "image_content_type"
+    t.integer  "image_file_size"
+    t.boolean  "collected"
+    t.boolean  "confirmed"
+    t.datetime "created_at"
+    t.datetime "updated_at"
+  end
+
+  create_table "countries", :force => true do |t|
+    t.string   "name",       :limit => 32
+    t.datetime "created_at"
+    t.datetime "updated_at"
+  end
 
   create_table "events", :force => true do |t|
     t.string   "name"

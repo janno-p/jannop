@@ -1,0 +1,34 @@
+<p id="notice"><%= notice %></p>
+
+<p>
+  <b>Nominal value:</b>
+  <%= number_to_currency(@coin.nominal_value, :unit => '&euro;') %>
+</p>
+
+<p>
+  <b>Country:</b>
+  <%= @coin.country.name %>
+</p>
+
+<p>
+  <b>Image:</b>
+  <% if @coin.image.exists? %>
+	<%= image_tag @coin.image.url %>
+	<% else %>
+	<p>No image attached, upload one.</p>
+	<% end %>
+</p>
+
+<p>
+  <b>Collected:</b>
+  <%= @coin.collected %>
+</p>
+
+<p>
+  <b>Confirmed:</b>
+  <%= @coin.confirmed %>
+</p>
+
+
+<%= link_to 'Edit', edit_coin_path(@coin) %> |
+<%= link_to 'Back', coins_path %>

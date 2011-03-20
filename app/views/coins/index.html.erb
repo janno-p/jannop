@@ -1,0 +1,31 @@
+<h1>Listing coins</h1>
+
+<table>
+  <tr>
+    <th>Nominal value</th>
+    <th>Country</th>
+    <th>Image</th>
+    <th>Collected</th>
+    <th>Confirmed</th>
+    <th></th>
+    <th></th>
+    <th></th>
+  </tr>
+
+<% @coins.each do |coin| %>
+  <tr>
+    <td><%= coin.nominal_value %></td>
+    <td><%= coin.country_id %></td>
+    <td><%= coin.image %></td>
+    <td><%= coin.collected %></td>
+    <td><%= coin.confirmed %></td>
+    <td><%= link_to 'Show', coin %></td>
+    <td><%= link_to 'Edit', edit_coin_path(coin) %></td>
+    <td><%= link_to 'Destroy', coin, :confirm => 'Are you sure?', :method => :delete %></td>
+  </tr>
+<% end %>
+</table>
+
+<br />
+
+<%= link_to 'New Coin', new_coin_path %>

@@ -1,0 +1,87 @@
+class CoinsController < ApplicationController
+  # GET /coins
+  # GET /coins.xml
+  def index
+    @coins = Coin.all
+
+    respond_to do |format|
+      format.html # index.html.erb
+      format.xml  { render :xml => @coins }
+    end
+  end
+
+  # GET /coins/1
+  # GET /coins/1.xml
+  def show
+    @coin = Coin.find(params[:id])
+
+    respond_to do |format|
+      format.html # show.html.erb
+      format.xml  { render :xml => @coin }
+    end
+  end
+
+  # GET /coins/new
+  # GET /coins/new.xml
+  def new
+    @coin = Coin.new
+    @countries = Country.all(:order => 'name ASC')
+
+    respond_to do |format|
+      format.html # new.html.erb
+      format.xml  { render :xml => @coin }
+    end
+  end
+
+  # GET /coins/1/edit
+  def edit
+    @coin = Coin.find(params[:id])
+    @countries = Country.all(:order => 'name ASC')
+  end
+
+  # POST /coins
+  # POST /coins.xml
+  def create
+    @coin = Coin.new(params[:coin])
+    @countries = Country.all(:order => 'name ASC')
+
+    respond_to do |format|
+      if @coin.save
+        format.html { redirect_to(@coin, :notice => 'Coin was successfully created.') }
+        format.xml  { render :xml => @coin, :status => :created, :location => @coin }
+      else
+        format.html { render :action => "new" }
+        format.xml  { render :xml => @coin.errors, :status => :unprocessable_entity }
+      end
+    end
+  end
+
+  # PUT /coins/1
+  # PUT /coins/1.xml
+  def update
+    @coin = Coin.find(params[:id])
+    @countries = Country.all(:order => 'name ASC')
+
+    respond_to do |format|
+      if @coin.update_attributes(params[:coin])
+        format.html { redirect_to(@coin, :notice => 'Coin was successfully updated.') }
+        format.xml  { head :ok }
+      else
+        format.html { render :action => "edit" }
+        format.xml  { render :xml => @coin.errors, :status => :unprocessable_entity }
+      end
+    end
+  end
+
+  # DELETE /coins/1
+  # DELETE /coins/1.xml
+  def destroy
+    @coin = Coin.find(params[:id])
+    @coin.destroy
+
+    respond_to do |format|
+      format.html { redirect_to(coins_url) }
+      format.xml  { head :ok }
+    end
+  end
+end
