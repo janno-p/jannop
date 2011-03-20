@@ -2,7 +2,7 @@ class CoinsController < ApplicationController
   # GET /coins
   # GET /coins.xml
   def index
-    @coins = Coin.all
+    @coins = Coin.joins(:country).all(:order => 'countries.name ASC, nominal_value ASC')
 
     respond_to do |format|
       format.html # index.html.erb
