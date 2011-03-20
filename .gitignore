@@ -4,5 +4,6 @@ log/*.log
 tmp/**/*
 nbproject
 .project
-
+public/coins
+public/ckeditor_assets
 

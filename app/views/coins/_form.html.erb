@@ -19,10 +19,16 @@
     <%= f.label :country_id %><br />
     <%= f.collection_select :country_id, @countries, :id, :name %>
   </div>
-  <div class="field">
+
+	<div class="field">
+	<% if @coin.new_record? %>
     <%= f.label :image %><br />
     <%= f.file_field :image %>
-  </div>
+	<% else %>
+		<%= image_tag @coin.image.url %>
+	<% end %>
+	</div>
+
   <div class="field">
     <%= f.label :collected %><br />
     <%= f.check_box :collected %>
