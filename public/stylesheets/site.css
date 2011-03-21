@@ -65,6 +65,7 @@ div.teaser {
 }
 
 #footer {
+  clear: both;
 	margin: 0; /* auto; */
 	text-align: center;
 	color: #cccccc;

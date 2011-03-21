@@ -21,4 +21,8 @@ class Coin < ActiveRecord::Base
   
 	validates_attachment_size :image, :less_than => 2.megabytes
 	validates :nominal_value, :inclusion => { :in => NOMINALS }
+	
+	def image_url
+	  self.image.url(self.confirmed ? :collected : :normal)
+	end
 end
