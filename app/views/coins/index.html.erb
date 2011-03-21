@@ -1,31 +1,22 @@
-<h1>Listing coins</h1>
+<h1>Müntide nimekiri</h1>
 
-<table>
-  <tr>
-    <th>Nominal value</th>
-    <th>Country</th>
-    <th>Image</th>
-    <th>Collected</th>
-    <th>Confirmed</th>
-    <th></th>
-    <th></th>
-    <th></th>
-  </tr>
-
-<% @coins.each do |coin| %>
-  <tr>
-    <td><%= number_to_currency(coin.nominal_value, :unit => '&euro;') %></td>
-    <td><%= coin.country.name %></td>
-    <td><%= image_tag coin.image.url(coin.confirmed ? :collected : :normal) %></td>
-    <td><%= coin.collected %></td>
-    <td><%= coin.confirmed %></td>
-    <td><%= link_to 'Show', coin %></td>
-    <td><%= link_to 'Edit', edit_coin_path(coin) %></td>
-    <td><%= link_to 'Destroy', coin, :confirm => 'Are you sure?', :method => :delete %></td>
-  </tr>
+<% if session[:user_id] %>
+<p><%= link_to 'Uus münt', new_coin_path %></p>
 <% end %>
-</table>
 
-<br />
-
-<%= link_to 'New Coin', new_coin_path %>
+<% Coin::NOMINALS.reverse.each do |nominal_value| %>
+<div style="clear: both; margin: 0; padding: 5px 0;">
+	<h1><%= number_to_currency(nominal_value, :unit => '&euro;') %></h1>
+	<% next unless @nominals.key?(nominal_value) %>
+	<% @nominals[nominal_value].each do |coin| %>
+	<div class="coin" style="float: left; margin: 0; padding: 2px; border: 1px solid white;">
+		<% if session[:user_id] %>
+		<%= link_to image_tag(coin.image_url), coin %>
+		<% else %>
+		<%= image_tag coin.image_url %>
+		<% end %>
+  	<p style="text-align: center;"><strong><%= "#{coin.country.name}" %></strong></p>
+  </div>
+  <% end %>
+  <div>
+<% end %>

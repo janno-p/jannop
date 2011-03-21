@@ -30,5 +30,6 @@
 </p>
 
 
-<%= link_to 'Edit', edit_coin_path(@coin) %> |
-<%= link_to 'Back', coins_path %>
+<%= link_to 'Muuda', edit_coin_path(@coin) %> |
+<%= link_to 'Kustuta', @coin, :confirm => 'Are you sure?', :method => :delete %> |
+<%= link_to 'Tagasi nimekirja', coins_path %>

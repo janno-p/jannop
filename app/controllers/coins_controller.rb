@@ -1,14 +1,19 @@
 class CoinsController < ApplicationController
-  before_filter :authorize, :except => [ :nominals ]
+  before_filter :authorize, :except => [ :index ]
   
   # GET /coins
   # GET /coins.xml
   def index
-    @coins = Coin.joins(:country).all(:order => 'countries.name ASC, nominal_value ASC')
+    @nominals = {}
+    Coin.joins(:country).all(:order => 'nominal_value DESC, countries.name ASC').each do |coin|
+      index = coin.nominal_value.to_f
+      @nominals[index] ||= []
+      @nominals[index] << coin
+    end
 
     respond_to do |format|
       format.html # index.html.erb
-      format.xml  { render :xml => @coins }
+      format.xml  { render :xml => @nominals }
     end
   end
 
@@ -85,24 +90,5 @@ class CoinsController < ApplicationController
       format.html { redirect_to(coins_url) }
       format.xml  { head :ok }
     end
-  end
-  
-  def nominals 
-    @nominals = {}
-    Coin.joins(:country).all(:order => 'nominal_value DESC, countries.name ASC').each do |coin|
-      index = coin.nominal_value.to_f
-      @nominals[index] ||= []
-      @nominals[index] << coin
-    end
-    
-    respond_to do |format|
-      format.html
-      format.xml { render :xml => @coins }
-    end
-  end
-  
-  def nominal
-    #@msg = "tere #{params[:value]}"
-    #@coins = Coin.where('nominal_value = ?', params[:value]).all
   end
 end
