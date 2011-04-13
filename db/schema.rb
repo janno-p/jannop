@@ -10,11 +10,11 @@
 #
 # It's strongly recommended to check this file into your version control system.
 
-ActiveRecord::Schema.define(:version => 20110320151712) do
+ActiveRecord::Schema.define(:version => 20110413155352) do
 
   create_table "articles", :force => true do |t|
-    t.string   "title"
-    t.text     "content"
+    t.string   "title",      :limit => 128, :null => false
+    t.text     "content",                   :null => false
     t.datetime "created_at"
     t.datetime "updated_at"
   end
@@ -85,13 +85,20 @@ ActiveRecord::Schema.define(:version => 20110320151712) do
   add_index "sessions", ["updated_at"], :name => "index_sessions_on_updated_at"
 
   create_table "users", :force => true do |t|
-    t.string   "name",            :null => false
-    t.string   "hashed_password", :null => false
-    t.string   "salt",            :null => false
+    t.string   "email",                               :default => "", :null => false
+    t.string   "encrypted_password",   :limit => 128, :default => "", :null => false
+    t.string   "reset_password_token"
+    t.datetime "remember_created_at"
+    t.integer  "sign_in_count",                       :default => 0
+    t.datetime "current_sign_in_at"
+    t.datetime "last_sign_in_at"
+    t.string   "current_sign_in_ip"
+    t.string   "last_sign_in_ip"
     t.datetime "created_at"
     t.datetime "updated_at"
   end
 
-  add_index "users", ["name"], :name => "index_users_on_name", :unique => true
+  add_index "users", ["email"], :name => "index_users_on_email", :unique => true
+  add_index "users", ["reset_password_token"], :name => "index_users_on_reset_password_token", :unique => true
 
 end

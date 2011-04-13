@@ -46,4 +46,7 @@ Jannop::Application.configure do
 
   # Send deprecation notices to registered listeners
   config.active_support.deprecation = :notify
+  
+  # Default url options for devise
+  config.action_mailer.default_url_options = { :host => 'jannop.org' }
 end

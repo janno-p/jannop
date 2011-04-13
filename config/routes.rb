@@ -1,4 +1,6 @@
 Jannop::Application.routes.draw do
+  devise_for :users
+
   resources :coins
 
   root :to => "articles#index"
@@ -16,6 +18,5 @@ Jannop::Application.routes.draw do
     match 'site(/:action)'
   end
 
-  resources :users
   resources :articles
 end
