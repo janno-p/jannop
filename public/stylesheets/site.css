@@ -110,4 +110,14 @@ div.teaser {
   text-decoration: underline;
 }
 
-
+p.alert {
+  color: black;
+	margin: 20px auto;
+	width: 950px;
+  text-align: center;
+  /*border: 1px solid red;*/
+  border: 1px solid #9bbb59;
+  /*background-color: #fde9d9;*/
+  background-color: #e9fdd9;
+  padding: 5px 0;
+}

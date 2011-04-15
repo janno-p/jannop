@@ -1,6 +1,8 @@
 class CoinsController < ApplicationController
   before_filter :authenticate_user!, :except => [ :index, :show ]
   
+  authorize_resource :class => false
+  
   # GET /coins
   # GET /coins.xml
   def index

@@ -1,4 +1,6 @@
 class GitRepositoriesController < ApplicationController
+  authorize_resource :class => false
+  
   # GET /git_repositories
   # GET /git_repositories.xml
   def index

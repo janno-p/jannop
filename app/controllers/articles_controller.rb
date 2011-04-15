@@ -1,6 +1,8 @@
 class ArticlesController < ApplicationController
   before_filter :authenticate_user!, :except => [ :index, :show ]
 
+  authorize_resource :class => false
+
   # GET /articles
   # GET /articles.xml
   def index
