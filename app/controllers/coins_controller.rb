@@ -1,5 +1,5 @@
 class CoinsController < ApplicationController
-  before_filter :authorize, :except => [ :index ]
+  before_filter :authenticate_user!, :except => [ :index ]
   
   # GET /coins
   # GET /coins.xml
