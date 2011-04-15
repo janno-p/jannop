@@ -30,6 +30,10 @@
 </p>
 
 
+<% if can? :update, :coin %>
 <%= link_to 'Muuda', edit_coin_path(@coin) %> |
+<% end %>
+<% if can? :destroy, :coin %>
 <%= link_to 'Kustuta', @coin, :confirm => 'Are you sure?', :method => :delete %> |
+<% end %>
 <%= link_to 'Tagasi nimekirja', coins_path %>

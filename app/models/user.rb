@@ -6,4 +6,24 @@ class User < ActiveRecord::Base
 
   # Setup accessible (or protected) attributes for your model
   attr_accessible :email, :password, :password_confirmation, :remember_me
+  
+  ROLES = %w[
+    administrator
+    coin_collector
+    coin_manager
+  ]
+  
+  def roles=(roles)
+    self.roles_mask = (roles & ROLES).map { |role| 2 ** ROLES.index(role) }.sum
+  end
+  
+  def roles
+    ROLES.reject do |role|
+      ((roles_mask || 0) & 2 ** ROLES.index(role)).zero?
+    end
+  end
+  
+  def is?(role)
+    roles.include?(role.to_s)
+  end
 end

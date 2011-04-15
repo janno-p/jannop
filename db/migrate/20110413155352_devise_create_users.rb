@@ -11,7 +11,7 @@ class DeviseCreateUsers < ActiveRecord::Migration
       # t.lockable :lock_strategy => :failed_attempts, :unlock_strategy => :both
       # t.token_authenticatable
 
-
+      t.integer :roles_mask, :limit => 8, :null => false, :default => 0
       t.timestamps
     end
 

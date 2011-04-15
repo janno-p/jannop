@@ -33,10 +33,14 @@
     <%= f.label :collected %><br />
     <%= f.check_box :collected %>
   </div>
+  
+  <% if can? :confirm_coin, :coin %>
   <div class="field">
     <%= f.label :confirmed %><br />
     <%= f.check_box :confirmed %>
   </div>
+  <% end %>
+  
   <div class="actions">
     <%= f.submit %>
   </div>

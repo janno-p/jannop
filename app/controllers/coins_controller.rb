@@ -1,5 +1,5 @@
 class CoinsController < ApplicationController
-  before_filter :authenticate_user!, :except => [ :index ]
+  before_filter :authenticate_user!, :except => [ :index, :show ]
   
   # GET /coins
   # GET /coins.xml
@@ -68,6 +68,8 @@ class CoinsController < ApplicationController
   def update
     @coin = Coin.find(params[:id])
     @countries = Country.all(:order => 'name ASC')
+
+    params.delete(:confirmed) unless can? :confirm_coin, @coin
 
     respond_to do |format|
       if @coin.update_attributes(params[:coin])
