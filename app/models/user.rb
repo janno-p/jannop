@@ -26,4 +26,8 @@ class User < ActiveRecord::Base
   def is?(role)
     roles.include?(role.to_s)
   end
+  
+  def active_for_authentication?
+    super && account_active?
+  end
 end

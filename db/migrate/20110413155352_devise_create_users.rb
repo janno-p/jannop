@@ -12,6 +12,7 @@ class DeviseCreateUsers < ActiveRecord::Migration
       # t.token_authenticatable
 
       t.integer :roles_mask, :limit => 8, :null => false, :default => 0
+      t.boolean :account_active, :null => false, :default => false
       t.timestamps
     end
 
