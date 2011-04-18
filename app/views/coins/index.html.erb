@@ -1,6 +1,8 @@
+<%= render :partial => 'coin_pager' %>
+
 <h1>Müntide nimekiri</h1>
 
-<% if session[:user_id] %>
+<% if can? :create, :coin %>
 <p><%= link_to 'Uus münt', new_coin_path %></p>
 <% end %>
 

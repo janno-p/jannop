@@ -7,6 +7,8 @@ class Ability
     can :read, :all
     cannot :read, :git_repository
     
+    can :show_nominal, :coin
+    
     if user.is? :administrator
       can :manage, :all
     end

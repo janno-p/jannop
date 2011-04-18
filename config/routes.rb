@@ -1,7 +1,9 @@
 Jannop::Application.routes.draw do
   devise_for :users
 
-  resources :coins
+  resources :coins do
+    match '/:nominal', :action => :show_nominal, :as => :show_nominal, :on => :collection, :constraints => { :nominal => /(2\.00|1\.00|0\.50|0\.20|0\.10|0\.05|0\.02|0\.01)/ }
+  end
 
   root :to => "articles#index"
   

@@ -1,5 +1,5 @@
 class CoinsController < ApplicationController
-  before_filter :authenticate_user!, :except => [ :index, :show ]
+  before_filter :authenticate_user!, :except => [ :index, :show, :show_nominal ]
   
   authorize_resource :class => false
   
@@ -94,5 +94,10 @@ class CoinsController < ApplicationController
       format.html { redirect_to(coins_url) }
       format.xml  { head :ok }
     end
+  end
+  
+  def show_nominal
+    @nominal = params[:nominal].to_f
+    @coins = Coin.find_all_by_nominal_value(@nominal)
   end
 end
