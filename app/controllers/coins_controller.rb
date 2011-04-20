@@ -98,6 +98,6 @@ class CoinsController < ApplicationController
   
   def show_nominal
     @nominal = params[:nominal].to_f
-    @coins = Coin.find_all_by_nominal_value(@nominal)
+    @coins = Coin.joins(:country).find_all_by_nominal_value(@nominal, :order => 'countries.name ASC')
   end
 end
