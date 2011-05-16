@@ -26,7 +26,11 @@ class Coin < ActiveRecord::Base
 	private_class_method :new, :allocate
 	
 	def image_url
-	  self.image.url(self.confirmed ? :collected : :normal)
+	  self.image.url(self.collected? ? :collected : :normal)
+	end
+	
+	def collected?
+	  !collected_at.nil?
 	end
 	
 	def self.create_new(params = {})

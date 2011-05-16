@@ -12,6 +12,8 @@ class CoinsController < ApplicationController
       @nominals[index] ||= []
       @nominals[index] << coin
     end
+    
+    @latest_coins = Coin.limit(5).where('collected_at IS NOT NULL').order('collected_at DESC')
 
     respond_to do |format|
       format.html # index.html.erb

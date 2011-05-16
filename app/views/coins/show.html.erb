@@ -13,22 +13,21 @@
 <p>
   <b>Image:</b>
   <% if @coin.image.exists? %>
-	<%= image_tag @coin.image.url(@coin.confirmed ? :collected : :normal) %>
+	<%= image_tag @coin.image_url %>
 	<% else %>
 	<p>No image attached, upload one.</p>
 	<% end %>
 </p>
 
+<% if @coin.collected? %>
 <p>
-  <b>Collected:</b>
-  <%= @coin.collected %>
+  <strong>Kuupäev:</strong>
+  <%= @coin.collected_at %>
+  <br />
+  <strong>Leidis:</strong>
+  <%= @coin.collected_by || 'Mulle teadmata isik' %>
 </p>
-
-<p>
-  <b>Confirmed:</b>
-  <%= @coin.confirmed %>
-</p>
-
+<% end %>
 
 <% if can? :update, :coin %>
 <%= link_to 'Muuda', edit_coin_path(@coin) %> |
