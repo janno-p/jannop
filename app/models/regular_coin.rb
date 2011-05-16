@@ -1,0 +1,2 @@
+class RegularCoin < Coin
+end
