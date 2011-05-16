@@ -34,8 +34,13 @@ class Coin < ActiveRecord::Base
 	end
 	
 	def collect(collected_at, collected_by)
-	  self.collected_at = collected_at
-	  self.collected_by = collected_at.nil? ? nil : collected_by
+	  if collected_at.nil?
+	    self.collected_at = nil
+	    self.collected_by = nil
+    else
+      self.collected_at = collected_at if self.collected_at.nil?
+      self.collected_by = collected_by
+    end
   end
 	
 	def self.create_new(params = {})
