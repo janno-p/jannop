@@ -10,7 +10,7 @@
 #
 # It's strongly recommended to check this file into your version control system.
 
-ActiveRecord::Schema.define(:version => 20110516150254) do
+ActiveRecord::Schema.define(:version => 20110516192527) do
 
   create_table "articles", :force => true do |t|
     t.string   "title"
@@ -47,7 +47,7 @@ ActiveRecord::Schema.define(:version => 20110516150254) do
     t.datetime "updated_at"
     t.string   "type",               :null => false
     t.integer  "anniversary_year"
-    t.date     "collected_at"
+    t.datetime "collected_at"
     t.string   "collected_by"
   end
 
