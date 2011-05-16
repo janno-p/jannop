@@ -10,7 +10,7 @@
 #
 # It's strongly recommended to check this file into your version control system.
 
-ActiveRecord::Schema.define(:version => 20110516134123) do
+ActiveRecord::Schema.define(:version => 20110516150254) do
 
   create_table "articles", :force => true do |t|
     t.string   "title",      :limit => 128, :null => false
@@ -43,12 +43,12 @@ ActiveRecord::Schema.define(:version => 20110516134123) do
     t.string   "image_file_name"
     t.string   "image_content_type"
     t.integer  "image_file_size"
-    t.boolean  "collected"
-    t.boolean  "confirmed"
     t.datetime "created_at"
     t.datetime "updated_at"
     t.string   "type",               :null => false
     t.integer  "anniversary_year"
+    t.date     "collected_at"
+    t.string   "collected_by"
   end
 
   create_table "countries", :force => true do |t|
