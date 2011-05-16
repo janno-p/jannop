@@ -72,8 +72,14 @@ class CoinsController < ApplicationController
   def update
     @coin = Coin.find(params[:id])
     @countries = Country.all(:order => 'name ASC')
-
-    params.delete(:confirmed) unless can? :confirm_coin, @coin
+    
+    coin_params = params[:coin]
+    coin_collected = coin_params.delete(:collected).to_i == 1
+    coin_collected_by = coin_params.delete(:collected_by)
+    
+    if can? :confirm_coin, @coin
+      @coin.collect(coin_collected ? Time.now : nil, coin_collected_by)
+    end
 
     respond_to do |format|
       if @coin.update_attributes(params[:coin])

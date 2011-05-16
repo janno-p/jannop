@@ -30,8 +30,13 @@ class Coin < ActiveRecord::Base
 	end
 	
 	def collected?
-	  !collected_at.nil?
+	  !self.collected_at.nil?
 	end
+	
+	def collect(collected_at, collected_by)
+	  self.collected_at = collected_at
+	  self.collected_by = collected_at.nil? ? nil : collected_by
+  end
 	
 	def self.create_new(params = {})
 	  type_name = (!params.nil? and params.key?(:type) ? params[:type] : 'RegularCoin')
