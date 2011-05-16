@@ -1,3 +1,5 @@
 class AnniversaryCoin < Coin
-  validate :anniversary_year, :presence => true
+  validates :anniversary_year, :presence => true
+  
+  public_class_method :new, :allocate
 end

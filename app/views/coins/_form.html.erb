@@ -2,7 +2,6 @@
   <% if @coin.errors.any? %>
     <div id="error_explanation">
       <h2><%= pluralize(@coin.errors.count, "error") %> prohibited this coin from being saved:</h2>
-
       <ul>
       <% @coin.errors.full_messages.each do |msg| %>
         <li><%= msg %></li>
@@ -15,18 +14,15 @@
     <%= f.label :nominal_value %><br />
     <%= f.select :nominal_value, Coin::NOMINALS.collect { |v| [number_to_currency(v, :unit => '&euro;'), v] } %>
   </div>
+  
   <div class="field">
     <%= f.label :country_id %><br />
     <%= f.collection_select :country_id, @countries, :id, :name %>
   </div>
 
 	<div class="field">
-	<!--% if @coin.new_record? %-->
     <%= f.label :image %><br />
     <%= f.file_field :image %>
-	<!--% else %-->
-		<!--%= image_tag @coin.image.url %-->
-	<!--% end %-->
 	</div>
 
   <div class="field">
@@ -42,6 +38,7 @@
   <% end %>
   
   <div class="actions">
-    <%= f.submit %>
+    <%= f.hidden_field :type, :value => @coin.class.name %>
+    <%= f.submit 'Salvesta' %>
   </div>
 <% end %>

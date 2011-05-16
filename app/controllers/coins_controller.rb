@@ -33,7 +33,7 @@ class CoinsController < ApplicationController
   # GET /coins/new
   # GET /coins/new.xml
   def new
-    @coin = Coin.new
+    @coin = RegularCoin.create_new
     @countries = Country.all(:order => 'name ASC')
 
     respond_to do |format|
@@ -51,7 +51,7 @@ class CoinsController < ApplicationController
   # POST /coins
   # POST /coins.xml
   def create
-    @coin = Coin.new(params[:coin])
+    @coin = Coin.create_new(params[:coin])
     @countries = Country.all(:order => 'name ASC')
 
     respond_to do |format|

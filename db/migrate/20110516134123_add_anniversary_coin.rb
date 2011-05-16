@@ -12,6 +12,8 @@ class AddAnniversaryCoin < ActiveRecord::Migration
   end
 
   def self.down
+    remove_column :coins, :anniversary_year
+    remove_column :coins, :type
     add_index :coins, [:nominal_value, :country_id], :unique => true
   end
 end
