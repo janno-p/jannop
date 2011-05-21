@@ -12,6 +12,8 @@ class CoinsController < ApplicationController
       @nominals[index] ||= []
       @nominals[index] << coin
     end
+    
+    @latest_coins = Coin.limit(5).where('collected_at IS NOT NULL').order('collected_at DESC')
 
     respond_to do |format|
       format.html # index.html.erb
@@ -33,7 +35,7 @@ class CoinsController < ApplicationController
   # GET /coins/new
   # GET /coins/new.xml
   def new
-    @coin = Coin.new
+    @coin = RegularCoin.create_new
     @countries = Country.all(:order => 'name ASC')
 
     respond_to do |format|
@@ -51,7 +53,7 @@ class CoinsController < ApplicationController
   # POST /coins
   # POST /coins.xml
   def create
-    @coin = Coin.new(params[:coin])
+    @coin = Coin.create_new(params[:coin])
     @countries = Country.all(:order => 'name ASC')
 
     respond_to do |format|
@@ -70,8 +72,14 @@ class CoinsController < ApplicationController
   def update
     @coin = Coin.find(params[:id])
     @countries = Country.all(:order => 'name ASC')
-
-    params.delete(:confirmed) unless can? :confirm_coin, @coin
+    
+    coin_params = params[:coin]
+    coin_collected = coin_params.delete(:collected).to_i == 1
+    coin_collected_by = coin_params.delete(:collected_by)
+    
+    if can? :confirm_coin, @coin
+      @coin.collect(coin_collected ? Time.now : nil, coin_collected_by)
+    end
 
     respond_to do |format|
       if @coin.update_attributes(params[:coin])

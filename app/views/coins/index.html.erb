@@ -1,20 +1,22 @@
 <%= render :partial => 'coin_pager' %>
 
-<h1>Müntide nimekiri</h1>
-
 <% if can? :create, :coin %>
 <p><%= link_to 'Uus münt', new_coin_path %></p>
 <% end %>
 
-<% Coin::NOMINALS.reverse.each do |nominal_value| %>
+<% if @latest_coins.size > 0 %>
 <div style="clear: both; margin: 0; padding: 5px 0;">
-	<h1><%= number_to_currency(nominal_value, :unit => '&euro;') %></h1>
-	<% next unless @nominals.key?(nominal_value) %>
-	<% @nominals[nominal_value].each do |coin| %>
+  <h1>Viimased leiud</h1>
+  <% @latest_coins.each do |coin| %>
   <div class="coin" style="float: left; margin: 0; padding: 2px; border: 1px solid white;">
-		<%= link_to image_tag(coin.image_url), coin %>
-  	<p style="text-align: center;"><strong><%= "#{coin.country.name}" %></strong></p>
+    <%= link_to image_tag(coin.image_url), coin %>
+    <p style="text-align: center;">
+      <strong><%= coin.country.name %></strong><br />
+      <strong><%= number_to_currency(coin.nominal_value, :unit => '&euro;') %></strong><br />
+      (<%= coin.collected_by || 'Teadmata isik' %>)
+    </p>
   </div>
   <% end %>
-  <div>
+</div>
 <% end %>
+

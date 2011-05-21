@@ -21,8 +21,34 @@ class Coin < ActiveRecord::Base
   
 	validates_attachment_size :image, :less_than => 2.megabytes
 	validates :nominal_value, :inclusion => { :in => NOMINALS }
+	validates :type, :presence => true
+	
+	private_class_method :new, :allocate
 	
 	def image_url
-	  self.image.url(self.confirmed ? :collected : :normal)
+	  self.image.url(self.collected? ? :collected : :normal)
+	end
+	
+	def collected?
+	  !self.collected_at.nil?
+	end
+	
+	def collect(collected_at, collected_by)
+	  if collected_at.nil?
+	    self.collected_at = nil
+	    self.collected_by = nil
+    else
+      self.collected_at = collected_at if self.collected_at.nil?
+      self.collected_by = collected_by
+    end
+  end
+	
+	def self.create_new(params = {})
+	  type_name = (!params.nil? and params.key?(:type) ? params[:type] : 'RegularCoin')
+	  case type_name
+	  when 'RegularCoin' then RegularCoin.new(params)
+	  when 'AnniversaryCoin' then AnniversaryCoin.new(params)
+	  else raise "Unknown Coin type #{type_name}"
+	  end
 	end
 end
