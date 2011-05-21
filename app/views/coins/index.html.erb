@@ -1,9 +1,5 @@
 <%= render :partial => 'coin_pager' %>
 
-<% if can? :create, :coin %>
-<p><%= link_to 'Uus münt', new_coin_path %></p>
-<% end %>
-
 <% if @latest_coins.size > 0 %>
 <div style="clear: both; margin: 0; padding: 5px 0;">
   <h1>Viimased leiud</h1>

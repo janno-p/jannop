@@ -12,8 +12,14 @@
     link_to number_to_currency(nominal, :unit => '&euro;'), show_nominal_coins_path(nominal)
   end
 end.join(' | ').html_safe %>
+<% if can? :create, :coin %>
+| <%= link_to 'Lisa uus &raquo;'.html_safe, new_regular_coin_path %>
+<% end %>
 </p>
 
 <p>
   Mälestusmündid:
+<% if can? :create, :coin %>
+| <%= link_to 'Lisa uus &raquo;'.html_safe, new_anniversary_coin_path %>
+<% end %>
 </p>
