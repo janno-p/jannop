@@ -12,13 +12,20 @@
 
   <div class="field">
     <%= f.label :nominal_value %><br />
-    <%= f.select :nominal_value, Coin::NOMINALS.collect { |v| [number_to_currency(v, :unit => '&euro;'), v] } %>
+    <%= f.select :nominal_value, Coin::NOMINALS.reverse.collect { |v| [number_to_currency(v, :unit => '&euro;'), v] } %>
   </div>
   
   <div class="field">
     <%= f.label :country_id %><br />
     <%= f.collection_select :country_id, @countries, :id, :name %>
   </div>
+
+  <% if @coin.is_a? AnniversaryCoin %>
+  <div class="field">
+    <%= f.label :anniversary_year %><br />
+    <%= f.select :anniversary_year, AnniversaryCoin.release_years %>
+  </div>
+  <% end %>
 
 	<div class="field">
     <%= f.label :image %><br />

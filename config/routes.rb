@@ -1,12 +1,17 @@
 Jannop::Application.routes.draw do
   devise_for :users
 
-  resources :coins do
+  resources :coins, :except => :new do
     match '/:nominal', :action => :show_nominal, :as => :show_nominal, :on => :collection, :constraints => { :nominal => /(2\.00|1\.00|0\.50|0\.20|0\.10|0\.05|0\.02|0\.01)/ }
+    collection do
+      get :new_regular
+      get :new_anniversary
+      match '/:year', :action => :show_year, :as => :show_year, :constraints => { :year => /\d{4}/ }
+    end
   end
   
-  resources :regular_coins, :controller => :coins
-  resources :anniversary_coins, :controller => :coins
+  resources :regular_coins, :controller => :coins, :except => :new
+  resources :anniversary_coins, :controller => :coins, :except => :new
 
   root :to => "articles#index"
   

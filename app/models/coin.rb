@@ -1,7 +1,7 @@
 require 'paperclip_processors/watermark'
 
 class Coin < ActiveRecord::Base
-  NOMINALS = [ 0.01, 0.02, 0.05, 0.10, 0.20, 0.50, 1.00, 2.00 ]
+  NOMINALS = [ 2.00, 1.00, 0.50, 0.20, 0.10, 0.05, 0.02, 0.01 ]
   
   has_attached_file :image,
                     :url => "/coins/:id/:style_:basename.:extension",
@@ -22,6 +22,7 @@ class Coin < ActiveRecord::Base
 	validates_attachment_size :image, :less_than => 2.megabytes
 	validates :nominal_value, :inclusion => { :in => NOMINALS }
 	validates :type, :presence => true
+	validates :country, :presence => true
 	
 	private_class_method :new, :allocate
 	

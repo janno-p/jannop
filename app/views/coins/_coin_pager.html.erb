@@ -1,25 +1,15 @@
 <p>
-<% if @nominal.nil? %>
-  Esileht
-<% else %>
-  <%= link_to 'Esilehele', coins_path %>
-<% end %>
-|
-<%= ['2.00', '1.00', '0.50', '0.20', '0.10', '0.05', '0.02', '0.01'].collect do |nominal|
-  if nominal.to_f == @nominal
-    number_to_currency(nominal, :unit => '&euro;')
-  else
-    link_to number_to_currency(nominal, :unit => '&euro;'), show_nominal_coins_path(nominal)
-  end
-end.join(' | ').html_safe %>
+<%= link_to_unless_current 'Esilehele', coins_path %> |
+<%= Coin::NOMINALS.collect { |n| link_to_unless_current(number_to_currency(n, :unit =>  '&euro;'), show_nominal_coins_path(number_with_precision(n, :precision => 2, :separator => '.'))) }.join(' | ').html_safe %>
 <% if can? :create, :coin %>
-| <%= link_to 'Lisa uus &raquo;'.html_safe, new_regular_coin_path %>
+| <%= link_to 'Lisa uus &raquo;'.html_safe, new_regular_coins_path %>
 <% end %>
 </p>
 
 <p>
   Mälestusmündid:
+<%= AnniversaryCoin.release_years.collect { |y| link_to_unless_current(y, show_year_coins_path(y)) }.join(' | ').html_safe %>
 <% if can? :create, :coin %>
-| <%= link_to 'Lisa uus &raquo;'.html_safe, new_anniversary_coin_path %>
+| <%= link_to 'Lisa uus &raquo;'.html_safe, new_anniversary_coins_path %>
 <% end %>
 </p>

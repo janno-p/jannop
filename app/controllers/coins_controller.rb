@@ -31,17 +31,15 @@ class CoinsController < ApplicationController
       format.xml  { render :xml => @coin }
     end
   end
-
-  # GET /coins/new
-  # GET /coins/new.xml
-  def new
-    @coin = RegularCoin.create_new
-    @countries = Country.all(:order => 'name ASC')
-
-    respond_to do |format|
-      format.html # new.html.erb
-      format.xml  { render :xml => @coin }
-    end
+  
+  def new_regular
+    @coin = RegularCoin.new
+    new
+  end
+  
+  def new_anniversary
+    @coin = AnniversaryCoin.new
+    new
   end
 
   # GET /coins/1/edit
@@ -53,8 +51,17 @@ class CoinsController < ApplicationController
   # POST /coins
   # POST /coins.xml
   def create
-    @coin = Coin.create_new(params[:coin])
     @countries = Country.all(:order => 'name ASC')
+    
+    coin_params = params[:coin]
+    coin_collected = coin_params.delete(:collected).to_i == 1
+    coin_collected_by = coin_params.delete(:collected_by)
+    
+    @coin = Coin.create_new(coin_params)
+    
+    if can? :confirm_coin, @coin
+      @coin.collect(coin_collected ? Time.now : nil, coin_collected_by)
+    end
 
     respond_to do |format|
       if @coin.save
@@ -106,6 +113,21 @@ class CoinsController < ApplicationController
   
   def show_nominal
     @nominal = params[:nominal].to_f
-    @coins = Coin.joins(:country).find_all_by_nominal_value(@nominal, :order => 'countries.name ASC')
+    @coins = RegularCoin.joins(:country).find_all_by_nominal_value(@nominal, :order => 'countries.name ASC')
+  end
+  
+  def show_year
+    @year = params[:year].to_i
+    @coins = AnniversaryCoin.joins(:country).find_all_by_anniversary_year(@year, :order => 'countries.name ASC')
+  end
+  
+private
+  
+  def new
+    @countries = Country.all(:order => 'name ASC')
+    respond_to do |format|
+      format.html { render :new }
+      format.xml { render :xml => @coin }
+    end
   end
 end
