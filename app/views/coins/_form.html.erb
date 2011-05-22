@@ -12,7 +12,7 @@
 
   <div class="field">
     <%= f.label :nominal_value %><br />
-    <%= f.select :nominal_value, Coin::NOMINALS.reverse.collect { |v| [number_to_currency(v, :unit => '&euro;'), v] } %>
+    <%= f.select :nominal_value, Coin::NOMINALS.collect { |v| [number_to_currency(v, :unit => '&euro;'), v] } %>
   </div>
   
   <div class="field">
