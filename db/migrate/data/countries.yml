@@ -77,3 +77,7 @@ spain:
 vatican_city:
   id: 20
   name: Vatikan
+
+euro_area:
+  id: 21
+  name: Euroala riigid
