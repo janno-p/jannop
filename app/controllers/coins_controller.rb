@@ -1,5 +1,5 @@
 class CoinsController < ApplicationController
-  before_filter :authenticate_user!, :except => [ :index, :show, :show_nominal ]
+  before_filter :authenticate_user!, :except => [ :index, :show, :show_nominal, :show_year ]
   
   authorize_resource :class => false
   
