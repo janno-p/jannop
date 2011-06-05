@@ -1,3 +1,5 @@
+# coding: utf-8
+
 class CoinsController < ApplicationController
   before_filter :authenticate_user!, :except => [ :index, :show, :show_country, :show_nominal, :show_year ]
   
@@ -122,7 +124,10 @@ class CoinsController < ApplicationController
   end
   
   def show_country
-    @country = Country.find_by_name(params[:country].titleize)
+    @country_name = params[:country]
+    @country_name = 'küpros' if @country_name.eq?('kupros')
+    
+    @country = Country.find_by_name(@country_name.titleize)
     
     unless @country.nil?
       @coins = {
