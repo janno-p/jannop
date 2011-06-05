@@ -125,7 +125,10 @@ class CoinsController < ApplicationController
     @country = Country.find_by_name(params[:country].capitalize)
     
     unless @country.nil?
-      @coins = RegularCoin.find_all_by_country_id(@country, :order => 'nominal_value ASC')
+      @coins = {
+        :regular => RegularCoin.find_all_by_country_id(@country, :order => 'nominal_value ASC'),
+        :anniversary => AnniversaryCoin.find_all_by_country_id(@country, :order => 'anniversary_year ASC')
+      }
     else
       redirect_to coins_url 
     end
