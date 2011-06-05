@@ -13,8 +13,8 @@
 ActiveRecord::Schema.define(:version => 20110516192527) do
 
   create_table "articles", :force => true do |t|
-    t.string   "title",      :limit => 128, :null => false
-    t.text     "content",                   :null => false
+    t.string   "title"
+    t.text     "content"
     t.datetime "created_at"
     t.datetime "updated_at"
   end

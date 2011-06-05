@@ -1,5 +1,5 @@
 class CoinsController < ApplicationController
-  before_filter :authenticate_user!, :except => [ :index, :show, :show_nominal, :show_year ]
+  before_filter :authenticate_user!, :except => [ :index, :show, :show_country, :show_nominal, :show_year ]
   
   authorize_resource :class => false
   
@@ -119,6 +119,16 @@ class CoinsController < ApplicationController
   def show_year
     @year = params[:year].to_i
     @coins = AnniversaryCoin.joins(:country).find_all_by_anniversary_year(@year, :order => 'countries.name ASC')
+  end
+  
+  def show_country
+    @country = Country.find_by_name(params[:country].capitalize)
+    
+    unless @country.nil?
+      @coins = RegularCoin.find_all_by_country_id(@country, :order => 'nominal_value ASC')
+    else
+      redirect_to coins_url 
+    end
   end
   
 private
