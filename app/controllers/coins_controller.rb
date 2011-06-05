@@ -125,7 +125,7 @@ class CoinsController < ApplicationController
   
   def show_country
     @country_name = params[:country]
-    @country_name = 'küpros' if @country_name.eq?('kupros')
+    @country_name = 'küpros' if @country_name == 'kupros'
     
     @country = Country.find_by_name(@country_name.titleize)
     
