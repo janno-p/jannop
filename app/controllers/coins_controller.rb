@@ -122,7 +122,7 @@ class CoinsController < ApplicationController
   end
   
   def show_country
-    @country = Country.find_by_name(params[:country].capitalize)
+    @country = Country.find_by_name(params[:country].titleize)
     
     unless @country.nil?
       @coins = {
