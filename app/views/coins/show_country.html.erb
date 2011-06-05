@@ -10,7 +10,7 @@
   <% end %>
 <div>
 
-<% unless @coins[:anniversary].nil? %>
+<% if @coins[:anniversary].any? %>
 <div style="clear: both; margin: 0; padding: 5px 0;">
   <h1><%= @country.name %> mälestusmündid</h1>
   <% @coins[:anniversary].each do |coin| %>
