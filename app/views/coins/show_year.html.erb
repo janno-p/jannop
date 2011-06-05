@@ -5,7 +5,7 @@
   <% @coins.each do |coin| %>
   <div class="coin" style="float: left; margin: 0; padding: 2px; border: 1px solid white;">
     <%= link_to image_tag(coin.image_url), coin %>
-    <p style="text-align: center;"><strong><%= "#{coin.country.name}" %></strong></p>
+    <p style="text-align: center;"><strong><%= link_to coin.country.name, show_country_coins_path(coin.country.url_name) %></strong></p>
   </div>
   <% end %>
 <div>
