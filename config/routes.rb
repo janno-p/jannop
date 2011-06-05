@@ -5,7 +5,7 @@ Jannop::Application.routes.draw do
     collection do
       get :new_regular
       get :new_anniversary
-      match '/:country', :action => :show_country, :as => :show_country, :constraints => { :country => /[a-z]+/ }
+      match '/:country', :action => :show_country, :as => :show_country, :constraints => { :country => /[a-z_]+/ }
       match '/:nominal', :action => :show_nominal, :as => :show_nominal, :constraints => { :nominal => /(2\.00|1\.00|0\.50|0\.20|0\.10|0\.05|0\.02|0\.01)/ }
       match '/:year', :action => :show_year, :as => :show_year, :constraints => { :year => /\d{4}/ }
     end
