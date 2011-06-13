@@ -1,9 +1,15 @@
 # coding: utf-8
 
 class CoinsController < ApplicationController
+  include ActionView::Helpers::NumberHelper
+  
   before_filter :authenticate_user!, :except => [ :index, :show, :show_country, :show_nominal, :show_year ]
   
   authorize_resource :class => false
+  
+  before_filter do
+    @breadcrumbs['Mündid'] = coins_path
+  end
   
   # GET /coins
   # GET /coins.xml
@@ -115,11 +121,13 @@ class CoinsController < ApplicationController
   
   def show_nominal
     @nominal = params[:nominal].to_f
+    @breadcrumbs["#{number_to_currency(@nominal, :unit => '&euro;')}".html_safe] = show_nominal_coins_path(number_with_precision(@nominal, :precision => 2, :separator => '.'))
     @coins = RegularCoin.joins(:country).find_all_by_nominal_value(@nominal, :order => 'countries.name ASC')
   end
   
   def show_year
     @year = params[:year].to_i
+    @breadcrumbs["#{@year}. mälestusmündid"] = show_year_coins_path(@year)
     @coins = AnniversaryCoin.joins(:country).find_all_by_anniversary_year(@year, :order => 'countries.name ASC')
   end
   
@@ -128,6 +136,8 @@ class CoinsController < ApplicationController
     @country_name = 'küpros' if @country_name == 'kupros'
     
     @country = Country.find_by_name(@country_name.titleize)
+    
+    @breadcrumbs[@country.name] = show_country_coins_path(@country.url_name)
     
     unless @country.nil?
       @coins = {

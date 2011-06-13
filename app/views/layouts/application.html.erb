@@ -12,13 +12,12 @@
   <body>
     <div id="header">
       <%= link_to(image_tag("banner.png", :size => "960x224", :alt => 'Jänks'), root_path) %>
-      <!--ul id="nav-header">
-        <li><%= link_to("Artiklid", articles_path) %></li> |
-        <li><%= link_to("Lingid", root_path) %></li> |
-        <li><%= link_to("Kontakt", root_path) %></li>
-      </ul-->
-      <!--h1><%= link_to("Jänks", root_path) %></h1-->
-      <!--p>Something, something, rhymes with legs</p-->
+    </div>
+    <div id="breadcrumbs">
+      <%= link_to_unless_current '&Alpha;&amp;&Omega;'.html_safe, root_path %>
+      <% @breadcrumbs.each do |name, path| %>
+        &raquo; <%= link_to_unless_current name, path %>
+      <% end %>
     </div>
     <% if notice %>
     <p class="notice"><%= notice %></p>
