@@ -6,4 +6,5 @@ gem 'ckeditor'
 gem 'devise'
 gem 'paperclip'
 gem 'pg'
-gem 'rails', '3.0.8'
+gem 'rails', '3.0.9'
+
