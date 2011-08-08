@@ -13,8 +13,8 @@
 ActiveRecord::Schema.define(:version => 20110516192527) do
 
   create_table "articles", :force => true do |t|
-    t.string   "title"
-    t.text     "content"
+    t.string   "title",      :limit => 128, :null => false
+    t.text     "content",                   :null => false
     t.datetime "created_at"
     t.datetime "updated_at"
   end
@@ -27,7 +27,7 @@ ActiveRecord::Schema.define(:version => 20110516192527) do
     t.string   "assetable_type",    :limit => 30
     t.string   "type",              :limit => 25
     t.string   "guid",              :limit => 10
-    t.integer  "locale",            :limit => 2,  :default => 0
+    t.integer  "locale",            :limit => 1,  :default => 0
     t.integer  "user_id"
     t.datetime "created_at"
     t.datetime "updated_at"

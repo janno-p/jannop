@@ -4,7 +4,7 @@ class AddCollectedDate < ActiveRecord::Migration
     add_column :coins, :collected_by, :string
     
     execute <<-SQL
-      UPDATE coins SET collected_at = updated_at WHERE confirmed = true
+      UPDATE coins SET collected_at = updated_at WHERE confirmed = 1
     SQL
     
     remove_column :coins, :collected
@@ -16,7 +16,7 @@ class AddCollectedDate < ActiveRecord::Migration
     add_column :coins, :confirmed, :boolean
     
     execute <<-SQL
-      UPDATE coins SET collected = true, confirmed = true WHERE collected_at IS NOT NULL
+      UPDATE coins SET collected = 1, confirmed = 1 WHERE collected_at IS NOT NULL
     SQL
     
     remove_column :coins, :collected_at

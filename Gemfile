@@ -6,6 +6,12 @@ gem 'ckeditor'
 gem 'devise'
 gem 'jquery-rails'
 gem 'paperclip'
-gem 'pg'
 gem 'rails', '3.0.9'
 
+group :development, :test do
+  gem 'sqlite3'
+end
+
+group :production do
+  gem 'pg'
+end

@@ -14,7 +14,7 @@ class User < ActiveRecord::Base
   ]
   
   def roles=(roles)
-    self.roles_mask = (roles & ROLES).map { |role| 2 ** ROLES.index(role) }.sum
+    self.roles_mask = (roles.map { |r| r.to_s } & ROLES).map { |role| 2 ** ROLES.index(role) }.sum
   end
   
   def roles
