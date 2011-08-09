@@ -1,7 +1,8 @@
 <%= render :partial => 'coin_pager' %>
 
+<% if @coins[:regular].any? %>
 <div style="clear: both; margin: 0; padding: 5px 0;">
-  <h1><%= @country.name %> tavamündid</h1>
+  <h1><%= @country.name_k2 %> tavamündid</h1>
   <% @coins[:regular].each do |coin| %>
   <div class="coin" style="float: left; margin: 0; padding: 2px; border: 1px solid white;">
     <%= link_to image_tag(coin.image_url), coin %>
@@ -11,10 +12,11 @@
   </div>
   <% end %>
 <div>
+<% end %>
 
 <% if @coins[:anniversary].any? %>
 <div style="clear: both; margin: 0; padding: 5px 0;">
-  <h1><%= @country.name %> mälestusmündid</h1>
+  <h1><%= @country.name_k2 %> mälestusmündid</h1>
   <% @coins[:anniversary].each do |coin| %>
   <div class="coin" style="float: left; margin: 0; padding: 2px; border: 1px solid white;">
     <%= link_to image_tag(coin.image_url), coin %>

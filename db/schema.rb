@@ -10,7 +10,7 @@
 #
 # It's strongly recommended to check this file into your version control system.
 
-ActiveRecord::Schema.define(:version => 20110516192527) do
+ActiveRecord::Schema.define(:version => 20110809090548) do
 
   create_table "articles", :force => true do |t|
     t.string   "title",      :limit => 128, :null => false
@@ -55,7 +55,11 @@ ActiveRecord::Schema.define(:version => 20110516192527) do
     t.string   "name",       :limit => 32
     t.datetime "created_at"
     t.datetime "updated_at"
+    t.string   "identity",                 :null => false
+    t.string   "name_k2",                  :null => false
   end
+
+  add_index "countries", ["identity"], :name => "index_countries_on_identity", :unique => true
 
   create_table "events", :force => true do |t|
     t.string   "name"

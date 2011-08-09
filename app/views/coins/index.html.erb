@@ -7,7 +7,7 @@
   <div class="coin" style="float: left; margin: 0; padding: 2px; border: 1px solid white;">
     <%= link_to image_tag(coin.image_url), coin %>
     <p style="text-align: center;">
-      <strong><%= link_to coin.country.name, show_country_coins_path(coin.country.url_name) %></strong><br />
+      <strong><%= link_to coin.country.name, country_path(coin) %></strong><br />
       <strong><%= number_to_currency(coin.nominal_value, :unit => '&euro;') %></strong><br />
       (<%= coin.collected_by || 'Teadmata isik' %>)
     </p>

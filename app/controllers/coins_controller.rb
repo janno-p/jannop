@@ -133,11 +133,10 @@ class CoinsController < ApplicationController
   
   def show_country
     @country_name = params[:country]
-    @country_name = 'küpros' if @country_name == 'kupros'
     
-    @country = Country.find_by_name(@country_name.titleize)
+    @country = Country.find_by_identity(@country_name)
     
-    @breadcrumbs[@country.name] = show_country_coins_path(@country.url_name)
+    @breadcrumbs[@country.name] = show_country_coins_path(@country.identity)
     
     unless @country.nil?
       @coins = {
