@@ -23,8 +23,8 @@ class User < ActiveRecord::Base
     end
   end
   
-  def is?(role)
-    roles.include?(role.to_s)
+  def is?(*required_roles)
+    !(roles & required_roles.map { |r| r.to_s }).empty?
   end
   
   def active_for_authentication?
